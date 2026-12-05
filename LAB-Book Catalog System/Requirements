@@ -1,0 +1,67 @@
+Lab Requirements: Book Catalog System
+
+Project Background
+We’re building a backend system for a local library to manage its catalog. The system should
+expose REST endpoints so that librarians (or other systems) can manage books without relying
+on a UI.
+
+Requirements
+
+● Database Configuration
+○ Please note database has been pre configured h2 database in the application
+provided
+
+● Entity Design
+○ Create a Book entity with fields:
+■ id (Primary Key, auto-generated)
+■ title
+■ author
+■ yearPublished
+■ genre
+
+● Repository Layer
+○ Create a BookRepository extending JpaRepository<Book, Long>.
+
+● Controller Layer
+○ Expose REST endpoints for CRUD operations:
+■ POST /books → Add a new book
+■ GET /books → Retrieve all books
+■ GET /books/{id} → Retrieve a single book by ID
+■ PUT /books/{id} → Update a book
+■ DELETE /books/{id} → Delete a book
+
+● Testing with curl
+After running the application, test each endpoint using the following commands:
+
+Add a Book (POST)
+curl -X POST "http://localhost:8080/books" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"1984","author":"George Orwell","yearPublished":1949,"genre":"Dystopian"}'
+
+Get All Books (GET)
+curl http://localhost:8080/books
+
+Get Book by ID (GET)
+curl http://localhost:8080/books/1
+
+Update a Book (PUT)
+curl -X PUT http://localhost:8080/books/1 \ -H "Content-Type: application/json" \ -d '{"title":"1984","author":"George
+Orwell","yearPublished":1949,"genre":"Classic"}
+'
+Delete a Book (DELETE)
+curl -X DELETE http://localhost:8080/books/1
+
+
+Completion Criteria
+
+● You can create, retrieve, update, and delete books entirely via API calls.
+● The results are visible both via curl responses and in the H2 console.
+TASKS
+1. Understanding Manager’s Requirement
+2. Setting up Workspace
+3. Designing Book Entity and Repository Layer
+4. Adding a New Book
+5. Retrieve all books
+6. Retrieve a single book
+7. Update a book
+8. Delete a book

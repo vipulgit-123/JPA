@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="a6b81ada-3af9-4654-b1dd-c3e0f3210a1a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/HEAD" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/config" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/description" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/applypatch-msg.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/commit-msg.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/fsmonitor-watchman.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/post-update.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/pre-applypatch.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/pre-commit.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/pre-merge-commit.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/pre-push.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/pre-rebase.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/pre-receive.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/prepare-commit-msg.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/push-to-checkout.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/sendemail-validate.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/hooks/update.sample" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/index" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/info/exclude" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/objects/0c/04b5230f8e751ae7438437e661da452ca4ea5c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/objects/30/cf57ed7cba5157ad5f7c05ede08adde945ada6" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/objects/48/0bdf524dd80e25ac77d9cdffdb815b807bdd51" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/objects/94/a25f7f4cb416c083d265558da75d457237d671" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/objects/a4/c37ec52cb531439f26aacc8133810b45d64714" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.git_backup/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/src/main/java/HibernateCrudDemo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/src/main/java/HibernateUtil.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/src/main/java/UserInfo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual Setup/src/main/resources/hibernate.cfg.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual-Setup/src/main/java/JPAUtil.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../JPA-manual-Setup/src/main/resources/META-INF/persistence.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/001-crud-lab/src/main/java/com/project/app/Book.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/001-crud-lab/src/main/java/com/project/app/BookController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/001-crud-lab/src/main/java/com/project/app/BookRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/001-crud-lab/src/main/java/com/project/app/BookService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Requirements" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../healthcare/src/main/java/com/demo/healthcare/JPAEntityManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../healthcare/src/main/java/com/demo/healthcare/Patient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../healthcare/src/main/java/com/demo/healthcare/PatientRespository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../healthcare/src/main/java/com/demo/healthcare/jpaRepositoryDemo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../spring-boot-jpa/src/main/java/com/example/jpademo/JPADemo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../spring-boot-jpa/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Hibrnate_Demo/src/main/java/HibernateCrudDemo.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Hibrnate_Demo/src/main/java/HibernateCrudDemo.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "vipulgit-123"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/vipulgit-123/JPA.git&quot;,
+    &quot;accountId&quot;: &quot;17d46a4a-3a29-432d-bd7f-359cbcbe70d5&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="printErrorStackTraces" value="true" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3N30z9tIK7iLsB64NdO4eCp4rVj" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.AppMainApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="AppMainApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="app-crud" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.project.app.AppMainApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.25134.95" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.25134.95" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a6b81ada-3af9-4654-b1dd-c3e0f3210a1a" name="Changes" comment="" />
+      <created>1796460704167</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796460704167</updated>
+      <workItem from="1796460707103" duration="11453000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
