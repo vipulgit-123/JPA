@@ -12,6 +12,8 @@ public class Instructor {
     private String name;
 
     // TODO: One-to-Many with Course
+    @OneToMany(mappedBy = "instructor", cascade = CascadeType.ALL,fetch = FetchType.EAGER)
+    private Set<Course> courses=new HashSet<>();
 
     public Instructor() {}
     public Instructor(String name) { this.name = name; }

@@ -10,6 +10,9 @@ public class StudentProfile {
     private String major;
 
     // TODO: Bidirectional One-to-One with Student
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "student_Id")
+    private Student student;
 
     public StudentProfile() {}
     public StudentProfile(String major) { this.major = major; }
@@ -17,4 +20,12 @@ public class StudentProfile {
     public Long getId() { return id; }
     public String getMajor() { return major; }
     public void setMajor(String major) { this.major = major; }
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public void setStudent(Student student) {
+        this.student = student;
+    }
 }

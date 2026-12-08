@@ -10,6 +10,15 @@ public class Enrollment {
     private EnrollmentId id = new EnrollmentId();
 
     // TODO: Map Many-to-One relationships with Student and Course
+    @ManyToOne
+    @MapsId("studentId")
+    @JoinColumn(name = "student_Id")
+    private Student student;
+
+    @ManyToOne
+    @MapsId("courseId")
+    @JoinColumn(name = "course_Id")
+    private Course course;
 
     public Enrollment() {}
 
@@ -17,5 +26,21 @@ public class Enrollment {
 
     public EnrollmentId getId() { return id; }
     public void setId(EnrollmentId id) { this.id = id; }
+
+    public Course getCourse() {
+        return course;
+    }
+
+    public void setCourse(Course course) {
+        this.course = course;
+    }
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public void setStudent(Student student) {
+        this.student = student;
+    }
 }
 
