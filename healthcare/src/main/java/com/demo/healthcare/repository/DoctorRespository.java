@@ -1,0 +1,9 @@
+package com.demo.healthcare.repository;
+
+import com.demo.healthcare.model.Doctor;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface DoctorRespository extends JpaRepository<Doctor, Long> {
+}

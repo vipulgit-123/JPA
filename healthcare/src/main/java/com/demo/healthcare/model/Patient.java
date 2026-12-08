@@ -1,9 +1,6 @@
 package com.demo.healthcare.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Patient {
@@ -14,7 +11,31 @@ public class Patient {
     private String name;
     private int age;
 
-    public Patient(String name,int age) {
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name="Medical_Record")
+    private MedicalRecord medicalRecord;
+
+    @ManyToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "doctor_Id")
+    private Doctor doctor;
+
+    public MedicalRecord getMedicalRecord() {
+        return medicalRecord;
+    }
+
+    public void setMedicalRecord(MedicalRecord medicalRecord) {
+        this.medicalRecord = medicalRecord;
+    }
+
+    public Doctor getDoctor() {
+        return doctor;
+    }
+
+    public void setDoctor(Doctor doctor) {
+        this.doctor = doctor;
+    }
+
+    public Patient(String name, int age) {
         this.age = age;
 
         this.name = name;

@@ -3,6 +3,7 @@ package com.demo.healthcare.demo;
 import com.demo.healthcare.model.Patient;
 import com.demo.healthcare.repository.PatientRespository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
 
 //@Component
 public class jpaRepositoryDemo implements CommandLineRunner {
@@ -26,6 +27,7 @@ public class jpaRepositoryDemo implements CommandLineRunner {
                 patient -> System.out.println(
                         "Patient: " +patient.getName() +", Age: " + patient.getAge()+", iD: "+patient.getId())
         );
+
        /* List<Patient> patientList = patientRespository.findAll();
         for (Patient patient : patientList) {
             System.out.println("Patient: " +patient.getName() +", Age: " + patient.getAge()+", iD: "+patient.getId());
