@@ -24,8 +24,19 @@ public class Patient {
     @Embedded
     private Address address;
 
+    @Lob
+    private byte[] profileImage;
+
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "patientId")
     private List<Prescription> prescriptions;
+
+    public byte[] getProfileImage() {
+        return profileImage;
+    }
+
+    public void setProfileImage(byte[] profileImage) {
+        this.profileImage = profileImage;
+    }
 
     public Address getAddress() {
         return address;

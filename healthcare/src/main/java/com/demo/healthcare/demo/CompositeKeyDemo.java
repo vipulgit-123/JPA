@@ -3,10 +3,11 @@ package com.demo.healthcare.demo;
 import com.demo.healthcare.model.*;
 import com.demo.healthcare.repository.*;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Optional;
+
 
 @Component
 public class CompositeKeyDemo implements CommandLineRunner {
@@ -31,10 +32,19 @@ public class CompositeKeyDemo implements CommandLineRunner {
     public void run(String... args) throws Exception {
 
         Doctor drSmith = new Doctor("Dr Smith");
+
         Patient alice = new Patient("Alice",33);
+        byte[] imageData = new ClassPathResource("images/img1.jpg")
+                .getInputStream()
+                .readAllBytes();
+        alice.setProfileImage(imageData);
         alice.setDoctor(drSmith);
 
         Patient mark = new Patient("Mark",45);
+        byte [] imageData1 = new ClassPathResource("images/img2.jpg")
+                .getInputStream()
+                .readAllBytes();
+        mark.setProfileImage(imageData1);
         mark.setDoctor(drSmith);
 
         MedicalRecord aliceRecord = new MedicalRecord("Allergic to Paracetamol");
