@@ -19,6 +19,17 @@ public class Patient {
     @JoinColumn(name = "doctor_Id")
     private Doctor doctor;
 
+    @Embedded
+    private Address address;
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+
     public MedicalRecord getMedicalRecord() {
         return medicalRecord;
     }

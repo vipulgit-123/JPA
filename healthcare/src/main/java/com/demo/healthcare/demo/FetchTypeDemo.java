@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-@Component
+//@Component
 public class FetchTypeDemo implements CommandLineRunner {
 
     private PatientRespository patientRespository;
