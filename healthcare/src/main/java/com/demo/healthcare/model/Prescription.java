@@ -5,15 +5,32 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+@IdClass(PrescriptionId.class)
 public class Prescription {
-    @Id
+
+   /* @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long id;*/
+
+    @Id
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "doctor_Id", nullable = false)
+    private Doctor doctorId;
+
+    @Id
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "patient_Id", nullable = false)
+    private Patient patientId;
 
     @ManyToMany
     @JoinTable(
             name = "prescription_medicines",
-            joinColumns = @JoinColumn(name = "prescription_id"),
+            joinColumns = {
+                    @JoinColumn(name = "prescription_doctor_id",
+                    referencedColumnName = "doctor_id"),
+                    @JoinColumn(name = "prescription_patient_id",
+                            referencedColumnName = "patient_id")
+            },
             inverseJoinColumns = @JoinColumn(name = "medicine_id")
     )
     private List<Medicines> medicines;
@@ -26,11 +43,19 @@ public class Prescription {
         this.medicines = medicines;
     }
 
-    public Long getId() {
-        return id;
+    public Doctor getDoctorId() {
+        return doctorId;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setDoctorId(Doctor doctorId) {
+        this.doctorId = doctorId;
+    }
+
+    public Patient getPatientId() {
+        return patientId;
+    }
+
+    public void setPatienId(Patient patientId) {
+        this.patientId = patientId;
     }
 }
