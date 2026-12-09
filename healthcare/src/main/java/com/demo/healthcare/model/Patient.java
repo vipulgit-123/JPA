@@ -1,7 +1,10 @@
 package com.demo.healthcare.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -12,6 +15,12 @@ public class Patient {
     private  Long id;
     private String name;
     private int age;
+
+    @Transient
+    private String ageGroup;
+
+    @Enumerated(EnumType.STRING)
+    private Gender gender;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name="Medical_Record")
@@ -29,6 +38,12 @@ public class Patient {
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "patientId")
     private List<Prescription> prescriptions;
+
+    @CreationTimestamp
+    private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 
     public byte[] getProfileImage() {
         return profileImage;
@@ -64,8 +79,8 @@ public class Patient {
 
     public Patient(String name, int age) {
         this.age = age;
-
         this.name = name;
+        this.ageGroup = calculateAgeGroup(age);
     }
 
     public Patient() {
@@ -78,6 +93,15 @@ public class Patient {
 
     public void setAge(int age) {
         this.age = age;
+        this.ageGroup = calculateAgeGroup(age);
+    }
+
+    public Gender getGender() {
+        return gender;
+    }
+
+    public void setGender(Gender gender) {
+        this.gender = gender;
     }
 
     public Long getId() {
@@ -94,5 +118,12 @@ public class Patient {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    private String calculateAgeGroup(int age){
+        if(age <=12)return "Child";
+        else if(age <=19)return "Teen";
+        else if(age <=59)return "Adult";
+        else return "Aged";
     }
 }

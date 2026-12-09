@@ -34,17 +34,19 @@ public class CompositeKeyDemo implements CommandLineRunner {
         Doctor drSmith = new Doctor("Dr Smith");
 
         Patient alice = new Patient("Alice",33);
-        byte[] imageData = new ClassPathResource("images/img1.jpg")
+ /*       byte[] imageData = new ClassPathResource("images/img1.jpg")
                 .getInputStream()
                 .readAllBytes();
-        alice.setProfileImage(imageData);
+        alice.setProfileImage(imageData);*/
+        alice.setGender(Gender.MALE);
         alice.setDoctor(drSmith);
 
         Patient mark = new Patient("Mark",45);
-        byte [] imageData1 = new ClassPathResource("images/img2.jpg")
+        /*byte [] imageData1 = new ClassPathResource("images/img2.jpg")
                 .getInputStream()
                 .readAllBytes();
-        mark.setProfileImage(imageData1);
+        mark.setProfileImage(imageData1);*/
+        mark.setGender(Gender.OTHER);
         mark.setDoctor(drSmith);
 
         MedicalRecord aliceRecord = new MedicalRecord("Allergic to Paracetamol");
