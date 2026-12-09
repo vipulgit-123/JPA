@@ -6,6 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Optional;
 
 @Component
 public class CompositeKeyDemo implements CommandLineRunner {
@@ -66,7 +67,26 @@ public class CompositeKeyDemo implements CommandLineRunner {
 
         prescriptionRespository.saveAll(List.of(prescription1,prescription2));
 
+        //fetching Prescription With Composite Key
 
+        List<PrescriptionId> keys = List.of(
+                new PrescriptionId(drSmith.getId(), alice.getId()),
+                new PrescriptionId(drSmith.getId(), mark.getId())
+        );
 
+        List<Prescription> prescriptions =
+                prescriptionRespository.findAllById(keys);
+
+        prescriptions.forEach(prescription -> {
+            System.out.println("Found prescription for "
+                    + prescription.getDoctorId().getDoctorName()
+                    + " to "
+                    + prescription.getPatientId().getName());
+            System.out.println("Medicines Prescribed");
+
+            prescription.getMedicines().forEach(
+                    medicines -> System.out.println(". "+medicines.getName())
+            );
+        });
     }
 }
