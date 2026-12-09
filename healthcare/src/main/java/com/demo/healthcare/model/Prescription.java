@@ -5,21 +5,26 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@IdClass(PrescriptionId.class)
+//@IdClass(PrescriptionId.class)
 public class Prescription {
 
    /* @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;*/
 
-    @Id
+    @EmbeddedId
+    private PrescriptionId prescriptionId;
+
+
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "doctor_Id", nullable = false)
+    @MapsId("doctorId")
     private Doctor doctorId;
 
-    @Id
+
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "patient_Id", nullable = false)
+    @MapsId("patientId")
     private Patient patientId;
 
     @ManyToMany(fetch = FetchType.EAGER)
@@ -49,7 +54,9 @@ public class Prescription {
         this.patientId = patientId;
     }
 
+
     public Prescription(Doctor doctorId, Patient patientId, List<Medicines> medicines) {
+        this.prescriptionId  = new PrescriptionId(doctorId.getId(),  patientId.getId());
         this.doctorId = doctorId;
         this.medicines = medicines;
         this.patientId = patientId;
