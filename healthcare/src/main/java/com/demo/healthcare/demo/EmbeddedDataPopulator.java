@@ -7,7 +7,7 @@ import com.demo.healthcare.repository.PatientRespository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-@Component
+//@Component
 public class EmbeddedDataPopulator implements CommandLineRunner {
 
     private final PatientRespository patientRespository;

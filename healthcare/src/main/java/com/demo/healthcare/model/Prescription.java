@@ -35,6 +35,30 @@ public class Prescription {
     )
     private List<Medicines> medicines;
 
+    private String notes;
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public void setPatientId(Patient patientId) {
+        this.patientId = patientId;
+    }
+
+    public Prescription(Doctor doctorId, Patient patientId, List<Medicines> medicines) {
+        this.doctorId = doctorId;
+        this.medicines = medicines;
+        this.patientId = patientId;
+    }
+
+    public Prescription() {
+
+    }
+
     public List<Medicines> getMedicines() {
         return medicines;
     }

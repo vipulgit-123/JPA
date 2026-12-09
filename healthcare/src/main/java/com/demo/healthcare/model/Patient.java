@@ -2,6 +2,8 @@ package com.demo.healthcare.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Patient {
 
@@ -21,6 +23,9 @@ public class Patient {
 
     @Embedded
     private Address address;
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "patientId")
+    private List<Prescription> prescriptions;
 
     public Address getAddress() {
         return address;

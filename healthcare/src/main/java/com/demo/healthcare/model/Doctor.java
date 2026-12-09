@@ -15,6 +15,9 @@ public class Doctor {
     @OneToMany(mappedBy = "doctor",cascade = {CascadeType.REMOVE,CascadeType.MERGE} )
     private List<Patient> patients;
 
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "doctorId")
+    private List<Prescription> prescriptions;
+
     public List<Patient> getPatients() {
         return patients;
     }
