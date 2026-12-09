@@ -45,6 +45,9 @@ public class Patient {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
+    @Version
+    private int version;
+
     public byte[] getProfileImage() {
         return profileImage;
     }
