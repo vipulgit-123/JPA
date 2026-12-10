@@ -48,7 +48,7 @@ public class JPARelationshipDemo implements CommandLineRunner {
         doctor1.setPatients(List.of(patient1, patient2));
         doctor2.setPatients(List.of(patient1, patient2));
 
-        System.out.println(patient1.getDoctor().getDoctorName());
+//        System.out.println(patient1.getDoctor().getDoctorName());
         System.out.println(doctor1.getPatients().get(0).getName());
         System.out.println(doctor2.getPatients().get(0).getName());
 

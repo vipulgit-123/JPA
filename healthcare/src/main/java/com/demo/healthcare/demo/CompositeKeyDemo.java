@@ -91,7 +91,7 @@ public class CompositeKeyDemo implements CommandLineRunner {
 
         prescriptions.forEach(prescription -> {
             System.out.println("Found prescription for "
-                    + prescription.getDoctorId().getDoctorName()
+//                    + prescription.getDoctorId().getDoctorName()
                     + " to "
                     + prescription.getPatientId().getName());
             System.out.println("Medicines Prescribed");

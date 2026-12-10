@@ -8,13 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-public class Patient {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private  Long id;
-    private String name;
-    private int age;
+public class Patient extends Person{
 
     @Transient
     private String ageGroup;
@@ -45,8 +39,8 @@ public class Patient {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @Version
-    private int version;
+//    @Version
+//    private int version;
 
     public byte[] getProfileImage() {
         return profileImage;
@@ -80,9 +74,14 @@ public class Patient {
         this.doctor = doctor;
     }
 
+    public Patient(String name, String email,int age, Gender gender) {
+        super(name, age, email);
+        this.gender = gender;
+    }
+
     public Patient(String name, int age) {
-        this.age = age;
-        this.name = name;
+//        this.age = age;
+//        this.name = name;
         this.ageGroup = calculateAgeGroup(age);
     }
 
@@ -90,12 +89,12 @@ public class Patient {
 
     }
 
-    public int getAge() {
-        return age;
-    }
+//    public int getAge() {
+//        return age;
+//    }
 
     public void setAge(int age) {
-        this.age = age;
+//        this.age = age;
         this.ageGroup = calculateAgeGroup(age);
     }
 
@@ -107,21 +106,21 @@ public class Patient {
         this.gender = gender;
     }
 
-    public Long getId() {
-        return id;
-    }
+//    public Long getId() {
+//        return id;
+//    }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+//    public void setId(Long id) {
+//        this.id = id;
+//    }
 
-    public String getName() {
-        return name;
-    }
+//    public String getName() {
+//        return name;
+//    }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+//    public void setName(String name) {
+//        this.name = name;
+//    }
 
     private String calculateAgeGroup(int age){
         if(age <=12)return "Child";

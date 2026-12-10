@@ -48,7 +48,7 @@ public class cascadingDemo implements CommandLineRunner {
 
         doctor1.setPatients(List.of(patient1, patient2));
 
-        System.out.println(patient1.getDoctor().getDoctorName());
+//        System.out.println(patient1.getDoctor().getDoctorName());
         System.out.println(doctor1.getPatients().get(0).getName());
 
 
@@ -60,7 +60,7 @@ public class cascadingDemo implements CommandLineRunner {
         System.out.println("===== Cascade Merge =====");
         Doctor managedDoctor = doctorRespository.findById(1L)
                 .orElseThrow();
-        managedDoctor.setDoctorName("Dr Updated");
+//        managedDoctor.setDoctorName("Dr Updated");
 
         Patient managedPatient = patientRespository.findById(1L)
                 .orElseThrow();
