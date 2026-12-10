@@ -55,6 +55,10 @@ public class QueryParameter implements CommandLineRunner {
 
         List<Patient> patients = patientJpqlRespository.findByNameAndGender("John Doe", Gender.MALE);
         System.out.println("--Size-- : "+patients.size());
+
+        System.out.println("ExistByEmail : "+patientJpqlRespository.existsByEmail("John@gmail.com"));
+
+        System.out.println("ExistByEmail : "+patientJpqlRespository.countByAge(30));
     }
 
 }

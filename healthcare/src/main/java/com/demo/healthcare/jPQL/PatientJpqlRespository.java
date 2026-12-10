@@ -17,4 +17,8 @@ public interface PatientJpqlRespository extends JpaRepository<Patient, Long> {
 
     @Query("select  p from  Patient p where p.name =?1 and p.gender = ?2")
     List<Patient> findByNameAndGender(String name, Gender gender);
+
+    boolean existsByEmail(String email);
+
+    int countByAge(int age);
 }
