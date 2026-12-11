@@ -15,10 +15,52 @@ public interface PatientJpqlRespository extends JpaRepository<Patient, Long> {
 /*    @Query("select  p from  Patient p where p.name =:name")
     List<Patient> findByName(@Param("name") String name);*/
 
+
     @Query("select  p from  Patient p where p.name =?1 and p.gender = ?2")
     List<Patient> findByNameAndGender(String name, Gender gender);
 
     boolean existsByEmail(String email);
 
     int countByAge(int age);
+
+    //<> >< <= >=
+    @Query("select  p from  Patient p where p.age > :minAge")
+    List<Patient> findOlderThan(@Param("minAge") int age);
+
+    //Pattern mapping
+    @Query("select  p from  Patient p where p.name LIKE :prefix")
+    List<Patient> findByNameStartingWith(@Param("prefix") String prefix);
+
+    @Query("SELECT p FROM Patient p WHERE p.name NOT LIKE :prefix")
+    List<Patient> findByNameNotStartingWith(@Param("prefix") String prefix);
+
+    //FindByGenders
+    @Query("select  p from  Patient p where p.gender in :genders")
+    List<Patient> findPatientByGender(@Param("genders") List<Gender> genders);
+//    List<Patient> findPatientByGender(Gender gender);
+
+//FindBy Range
+    @Query("select  p from  Patient p where p.age between :start and :end")
+    List<Patient> findAgeRange(@Param("start") int start,
+                               @Param("end") int end);
+
+    //Unassigned patients
+    @Query("select  p from  Patient p where p.doctor is null")
+    List<Patient> findUnassignedPatients();
+
+    //Sorting Results
+    @Query("select  p from  Patient p ORDER BY p.age asc")
+    List<Patient> sortByAge();
+
+    @Query("select  p from  Patient p ORDER BY p.age desc")
+    List<Patient> sortByAgeDsc();
+
+    @Query("select  p from  Patient p where p.gender= ?1 ORDER BY p.age desc")
+    List<Patient> findByGenderSortByAge(Gender gender);
+
+    //Joins
+    @Query("select  p from  Patient p Inner JOIN p.doctor d")
+    List<Patient> findPatientWithDoctor();
+
+
 }

@@ -26,6 +26,7 @@ public class DataInitializer implements CommandLineRunner {
     private final PatientRespository patientRespository;
     private final PersonRespository personRespository;
     private final MedicalRecordRespository medicalRecordRespository;
+    private LearnQueries learnQueries;
 
     private QueryParameter queryParameter;
 
@@ -33,12 +34,14 @@ public class DataInitializer implements CommandLineRunner {
                            PatientRespository patientRespository,
                            PersonRespository personRespository,
                            MedicalRecordRespository medicalRecordRespository,
-                           QueryParameter queryParameter) {
+                           QueryParameter queryParameter,
+                           LearnQueries learnQueries) {
         this.doctorRespository = doctorRespository;
         this.patientRespository = patientRespository;
         this.personRespository = personRespository;
         this.medicalRecordRespository = medicalRecordRespository;
         this.queryParameter = queryParameter;
+        this.learnQueries = learnQueries;
     }
 
     @Override
@@ -68,15 +71,17 @@ public class DataInitializer implements CommandLineRunner {
         patientRespository.save(john);
         patientRespository.save(alice);
 
-        queryParameter.run();
+//        queryParameter.run();
+        learnQueries.executeQuery(entityManager);
 
-/*//        john.setDoctor(doctor);
+        john.setDoctor(doctor);
+//        doctorRespository.save(doctor);
         MedicalRecord record = new MedicalRecord();
         record.setDiagnosis("Hypertension");
         record.setPatient(john);
         medicalRecordRespository.save(record);
         john.setMedicalRecord(record);
-        patientRespository.save(john);*/
+        patientRespository.save(john);
 
 /*        //JPQL Queries  - to trigger the queries we need data and above is the DATA initialization Part.
         System.out.println("---JPQL Queries---");
