@@ -98,11 +98,24 @@ public class LearnQueries {
             System.out.println("Gender: " + gender+" | Patients: "+avgAge);
         }*/
 
-        //Bulk Update
+      /*  //Bulk Update
         int count  = patientJpqlRespository.bulkIncreaseAge();
         System.out.println("Bulk update Done : "+count);
 
         int deleteCount = patientJpqlRespository.bulkDelete(32);
-        System.out.println("Delete Done : "+deleteCount);
+        System.out.println("Delete Done : "+deleteCount);*/
+
+        List<patientDTO> patientDTOS = patientJpqlRespository.getPatientDTO();
+        patientDTOS.forEach(System.out::println);
+
+        //Named Queries
+        System.out.println("named Queries");
+        List<Patient> patientList = entityManager.createNamedQuery("Patient.findByNameStartingWith",  Patient.class)
+                .setParameter("prefix","J%")
+                .getResultList();
+
+        patientList.forEach(patient -> {
+            System.out.println("named Queries : "+patient.getName());
+        });
     }
 }

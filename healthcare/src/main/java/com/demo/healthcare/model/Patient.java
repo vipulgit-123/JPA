@@ -8,6 +8,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
+@NamedQuery(
+        name="Patient.findByNameStartingWith",
+        query="select  p from  Patient p where p.name LIKE :prefix"
+)
 public class Patient extends Person{
 
     @Transient
@@ -128,4 +132,6 @@ public class Patient extends Person{
         else if(age <=59)return "Adult";
         else return "Aged";
     }
+
+
 }

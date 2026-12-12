@@ -78,7 +78,7 @@ public interface PatientJpqlRespository extends JpaRepository<Patient, Long> {
     @Query("SELECT p.gender, AVG(p.age) from Patient p group by p.gender")
     List<Object[]> averageAgeByGender();*/
 
-    //Bulk Update
+/*    //Bulk Update
     @Modifying
     @Transactional
     @Query("update Patient p set p.age = p.age +1")
@@ -88,7 +88,9 @@ public interface PatientJpqlRespository extends JpaRepository<Patient, Long> {
     @Modifying
     @Transactional
     @Query("delete from Patient p where p.age < ?1")
-    int bulkDelete(int age);
+    int bulkDelete(int age);*/
 
+    @Query("select NEW com.demo.healthcare.jPQL.patientDTO(p.age, p.name) FROM Patient p")
+    List<patientDTO> getPatientDTO();
 
 }
