@@ -83,7 +83,7 @@ public class LearnQueries {
         });
 */
 
-        System.out.println("Aggregation Data");
+/*        System.out.println("Aggregation Data");
         List<Object[]> agrregation = doctorRespository.countOfPatientsBySpecialization("Cardiology");
         for (Object[] row : agrregation) {
             String spec  = (String) row[0];
@@ -96,8 +96,13 @@ public class LearnQueries {
             Gender gender  = (Gender) row[0];
             Double avgAge = (Double) row[1];
             System.out.println("Gender: " + gender+" | Patients: "+avgAge);
-        }
+        }*/
 
+        //Bulk Update
+        int count  = patientJpqlRespository.bulkIncreaseAge();
+        System.out.println("Bulk update Done : "+count);
 
+        int deleteCount = patientJpqlRespository.bulkDelete(32);
+        System.out.println("Delete Done : "+deleteCount);
     }
 }

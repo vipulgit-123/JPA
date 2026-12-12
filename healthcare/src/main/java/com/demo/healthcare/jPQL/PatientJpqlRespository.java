@@ -3,9 +3,11 @@ package com.demo.healthcare.jPQL;
 import com.demo.healthcare.model.Gender;
 import com.demo.healthcare.model.Patient;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -72,8 +74,21 @@ public interface PatientJpqlRespository extends JpaRepository<Patient, Long> {
     //prevent the loading of list of patients then Accessing the Doctors.
     */
 
+/*    //Aggregation
     @Query("SELECT p.gender, AVG(p.age) from Patient p group by p.gender")
-    List<Object[]> averageAgeByGender();
+    List<Object[]> averageAgeByGender();*/
+
+    //Bulk Update
+    @Modifying
+    @Transactional
+    @Query("update Patient p set p.age = p.age +1")
+    int bulkIncreaseAge();
+
+    //Bulk Delete
+    @Modifying
+    @Transactional
+    @Query("delete from Patient p where p.age < ?1")
+    int bulkDelete(int age);
 
 
 }

@@ -20,9 +20,9 @@ public interface DoctorRespository extends JpaRepository<Doctor, Long> {
     Min() - minimum values
     */
 
-    @Query("SELECT d.specialty, COUNT(p) FROM Doctor d JOIN d.patients p "+
+ /*   @Query("SELECT d.specialty, COUNT(p) FROM Doctor d JOIN d.patients p "+
             "WHERE d.specialty = ?1 GROUP BY d.specialty")
-    List<Object[]> countOfPatientsBySpecialization(String speciality);
+    List<Object[]> countOfPatientsBySpecialization(String speciality);*/
 
 
 
