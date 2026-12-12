@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 
-@Component
+//@Component
 @Order(2)
 public class QueryParameter implements CommandLineRunner {
 
