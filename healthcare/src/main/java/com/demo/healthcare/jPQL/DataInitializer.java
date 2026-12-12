@@ -71,8 +71,7 @@ public class DataInitializer implements CommandLineRunner {
         patientRespository.save(john);
         patientRespository.save(alice);
 
-//        queryParameter.run();
-        learnQueries.executeQuery(entityManager);
+
 
         john.setDoctor(doctor);
 //        doctorRespository.save(doctor);
@@ -82,6 +81,9 @@ public class DataInitializer implements CommandLineRunner {
         medicalRecordRespository.save(record);
         john.setMedicalRecord(record);
         patientRespository.save(john);
+
+        //        queryParameter.run();
+        learnQueries.executeQuery(entityManager);
 
 /*        //JPQL Queries  - to trigger the queries we need data and above is the DATA initialization Part.
         System.out.println("---JPQL Queries---");

@@ -2,11 +2,13 @@ package com.demo.healthcare.jPQL;
 
 import com.demo.healthcare.model.Gender;
 import com.demo.healthcare.model.Patient;
+import com.demo.healthcare.repository.DoctorRespository;
 import jakarta.persistence.EntityManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Objects;
 
 @Component
 public class LearnQueries {
@@ -14,7 +16,11 @@ public class LearnQueries {
     @Autowired
     private PatientJpqlRespository patientJpqlRespository;
 
+    @Autowired
+    private DoctorRespository doctorRespository;
+
     public void executeQuery(EntityManager entityManager){
+/*
 
         List<Patient> olderPatients = patientJpqlRespository.findOlderThan(30);
         olderPatients.forEach(patient->{
@@ -57,12 +63,40 @@ public class LearnQueries {
         sortAndFilter.forEach(patient->{
             System.out.println("Sorted Data Dsc: " +patient.getName());
         });
+*/
 
-        List<Patient> innerJoin = patientJpqlRespository.findPatientWithDoctor();
+/*        List<Patient> innerJoin = patientJpqlRespository.findPatientWithDoctor("Cardiology");
         innerJoin.forEach(patient->{
             System.out.println("inner Join: " +patient.getName());
         });
 
+        List<Patient> leftJoin = patientJpqlRespository.findPatientWithoutDoctor();
+        leftJoin.forEach(patient->{
+            System.out.println("inner Join: " +patient.getName());
+        });
+
+        List<Patient> JoinFetch = patientJpqlRespository.findPatientWithoutDoctorJoinFetch();
+        JoinFetch.forEach(patient->{
+            System.out.println("Join Fetch Data");
+            System.out.println("Patient Name : " +patient.getName());
+            System.out.println("Doctor Name " + patient.getDoctor().getName());
+        });
+*/
+
+        System.out.println("Aggregation Data");
+        List<Object[]> agrregation = doctorRespository.countOfPatientsBySpecialization("Cardiology");
+        for (Object[] row : agrregation) {
+            String spec  = (String) row[0];
+            Long patientCount = (Long) row[1];
+            System.out.println("Specialization: " + spec+" | Patients: "+patientCount);
+        }
+
+            List<Object[]> resultsAgeAvg = patientJpqlRespository.averageAgeByGender();
+        for (Object[] row : resultsAgeAvg) {
+            Gender gender  = (Gender) row[0];
+            Double avgAge = (Double) row[1];
+            System.out.println("Gender: " + gender+" | Patients: "+avgAge);
+        }
 
 
     }

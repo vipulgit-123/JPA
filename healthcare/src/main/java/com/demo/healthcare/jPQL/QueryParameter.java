@@ -53,12 +53,12 @@ public class QueryParameter implements CommandLineRunner {
 /*        List<Patient> patients = patientJpqlRespository.findByName("John Doe");
         System.out.println("--Size-- : "+patients.size());*/
 
-        List<Patient> patients = patientJpqlRespository.findByNameAndGender("John Doe", Gender.MALE);
+ /*       List<Patient> patients = patientJpqlRespository.findByNameAndGender("John Doe", Gender.MALE);
         System.out.println("--Size-- : "+patients.size());
 
         System.out.println("ExistByEmail : "+patientJpqlRespository.existsByEmail("John@gmail.com"));
 
-        System.out.println("ExistByEmail : "+patientJpqlRespository.countByAge(30));
+        System.out.println("ExistByEmail : "+patientJpqlRespository.countByAge(30));*/
     }
 
 }
